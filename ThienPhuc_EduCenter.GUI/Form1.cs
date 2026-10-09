@@ -1,5 +1,6 @@
-namespace ThienPhuc_EduCenter.GUI;
+using ThienPhuc_EduCenter.BLL;
 
+namespace ThienPhuc_EduCenter.GUI;
 public partial class Form1 : Form
 {
     public Form1()
@@ -9,6 +10,14 @@ public partial class Form1 : Form
 
     private void button1_Click(object sender, EventArgs e)
     {
-        MessageBox.Show("Bo may den day!!! hahahahahaaa");
+        TestBLL test = new TestBLL();
+        string KQ = test.LayLoiChaoTuBLL();
+        MessageBox.Show(KQ);
+
+    }
+
+    private void Form1_Load(object sender, EventArgs e)
+    {
+
     }
 }
