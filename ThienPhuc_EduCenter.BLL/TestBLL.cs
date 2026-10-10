@@ -10,7 +10,7 @@ namespace ThienPhuc_EduCenter.BLL
     {
         public string LayLoiChaoTuBLL()
         {
-            return "Dữ liệu này được truyền từ tầng BLL lên nè!";
+            return "Bo may den day!!!";
         }
     }
 }
