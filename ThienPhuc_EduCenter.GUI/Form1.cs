@@ -10,7 +10,7 @@ public partial class Form1 : Form
 
     private void button1_Click(object sender, EventArgs e)
     {
-        TestBLL test = new TestBLL();
+        HocVienBLL test = new HocVienBLL();
         string KQ = test.LayLoiChaoTuBLL();
         MessageBox.Show(KQ);
 
