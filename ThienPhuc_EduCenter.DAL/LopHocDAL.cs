@@ -1,16 +1,103 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data;
+using Microsoft.Data.SqlClient;
+using ThienPhuc_EduCenter.DTO;
 
 namespace ThienPhuc_EduCenter.DAL
 {
     public class LopHocDAL
     {
-        public bool TaoLopHoc(DTO.LopHoc lop) { return true; }
-        public int DemSoHocVienTrongLop(string maLop) { return 10; } // Giả sử lớp đang có 10 người
-        public int LaySiSoToiDa(string maLop) { return 20; } // Giả sử sĩ số max là 20
-        public decimal LayHocPhiCuaLop(string maLop) { return 500000; }
+        DataProvider provider = new DataProvider();
+
+        // 1. Lấy toàn bộ danh sách lớp học
+        public DataTable LayDanhSachLopHoc()
+        {
+            string query = "SELECT * FROM LopHoc";
+            return provider.ExecuteQuery(query);
+        }
+
+        // 2. Thêm lớp học mới
+        public bool ThemLopHoc(LopHoc lop)
+        {
+            string query = "INSERT INTO LopHoc(MaLop, TenLop, MonHoc, KhoiHoc, GiaoVien, MucHocPhi, SiSoToiDa, SiSoHienTai, NgayKhaiGiang, NgayKetThuc, PhongHoc, TrangThai) " +
+                           "VALUES (@MaLop, @TenLop, @MonHoc, @KhoiHoc, @GiaoVien, @MucHocPhi, @SiSoToiDa, @SiSoHienTai, @NgayKhaiGiang, @NgayKetThuc, @PhongHoc, @TrangThai)";
+
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", lop.MaLop ?? (object)DBNull.Value),
+                new SqlParameter("@TenLop", lop.TenLop ?? (object)DBNull.Value),
+                new SqlParameter("@MonHoc", lop.MonHoc ?? (object)DBNull.Value),
+                new SqlParameter("@KhoiHoc", lop.KhoiHoc ?? (object)DBNull.Value),
+                new SqlParameter("@GiaoVien", lop.GiaoVien ?? (object)DBNull.Value),
+                new SqlParameter("@MucHocPhi", lop.MucHocPhi),
+                new SqlParameter("@SiSoToiDa", lop.SiSoToiDa),
+                new SqlParameter("@SiSoHienTai", lop.SiSoHienTai),
+                new SqlParameter("@NgayKhaiGiang", lop.NgayKhaiGiang),
+                new SqlParameter("@NgayKetThuc", lop.NgayKetThuc.HasValue ? lop.NgayKetThuc.Value : (object)DBNull.Value),
+                new SqlParameter("@PhongHoc", lop.PhongHoc ?? (object)DBNull.Value),
+                new SqlParameter("@TrangThai", lop.TrangThai ?? (object)DBNull.Value)
+            };
+
+            int result = provider.ExecuteNonQuery(query, param);
+            return result > 0;
+        }
+
+        // 3. Sửa thông tin lớp học
+        public bool SualopHoc(LopHoc lop)
+        {
+            string query = "UPDATE LopHoc SET TenLop = @TenLop, MonHoc = @MonHoc, KhoiHoc = @KhoiHoc, GiaoVien = @GiaoVien, " +
+                           "MucHocPhi = @MucHocPhi, SiSoToiDa = @SiSoToiDa, NgayKhaiGiang = @NgayKhaiGiang, NgayKetThuc = @NgayKetThuc, " +
+                           "PhongHoc = @PhongHoc, TrangThai = @TrangThai WHERE MaLop = @MaLop";
+
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", lop.MaLop ?? (object)DBNull.Value),
+                new SqlParameter("@TenLop", lop.TenLop ?? (object)DBNull.Value),
+                new SqlParameter("@MonHoc", lop.MonHoc ?? (object)DBNull.Value),
+                new SqlParameter("@KhoiHoc", lop.KhoiHoc ?? (object)DBNull.Value),
+                new SqlParameter("@GiaoVien", lop.GiaoVien ?? (object)DBNull.Value),
+                new SqlParameter("@MucHocPhi", lop.MucHocPhi),
+                new SqlParameter("@SiSoToiDa", lop.SiSoToiDa),
+                new SqlParameter("@NgayKhaiGiang", lop.NgayKhaiGiang),
+                new SqlParameter("@NgayKetThuc", lop.NgayKetThuc.HasValue ? lop.NgayKetThuc.Value : (object)DBNull.Value),
+                new SqlParameter("@PhongHoc", lop.PhongHoc ?? (object)DBNull.Value),
+                new SqlParameter("@TrangThai", lop.TrangThai ?? (object)DBNull.Value)
+            };
+
+            int result = provider.ExecuteNonQuery(query, param);
+            return result > 0;
+        }
+
+        // 4. Xóa lớp học
+        public bool XoaLopHoc(string maLop)
+        {
+            string query = "DELETE FROM LopHoc WHERE MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", maLop)
+            };
+
+            int result = provider.ExecuteNonQuery(query, param);
+            return result > 0;
+        }
+
+        // 5. Lấy học phí của lớp 
+        public decimal LayHocPhiCuaLop(string maLop)
+        {
+            string query = "SELECT MucHocPhi FROM LopHoc WHERE MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", maLop)
+            };
+
+            DataTable dt = provider.ExecuteQuery(query, param);
+
+            if (dt.Rows.Count > 0)
+            {
+                return Convert.ToDecimal(dt.Rows[0]["MucHocPhi"]);
+            }
+
+            return 0;
+        }
     }
 }

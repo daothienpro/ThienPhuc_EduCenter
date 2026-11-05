@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 using ThienPhuc_EduCenter.DTO;
 using ThienPhuc_EduCenter.DAL;
 
@@ -25,14 +24,14 @@ namespace ThienPhuc_EduCenter.BLL
 
         public string LapPhieuThu(PhieuThu pt)
         {
-            if (pt.SoTienThu <= 0)
+            if (pt.SoTienDaDong <= 0)
                 return "Số tiền thu phải lớn hơn 0!";
 
             // Chặn không cho thu lố tiền
-            decimal nienHienTai = TinhCongNo(pt.MaHocVien, pt.MaLop);
-            if (pt.SoTienThu > nienHienTai)
+            decimal noHienTai = TinhCongNo(pt.MaHocVien, pt.MaLop);
+            if (pt.SoTienDaDong > noHienTai)
             {
-                return $"Thu lố tiền! Học viên này chỉ còn nợ {nienHienTai:N0} VNĐ.";
+                return $"Thu lố tiền! Học viên này chỉ còn nợ {noHienTai:N0} VNĐ.";
             }
 
             return dal.LuuPhieuThu(pt) ? "Thu tiền thành công!" : "Lỗi lưu phiếu thu!";

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 using ThienPhuc_EduCenter.DTO;
 using ThienPhuc_EduCenter.DAL;
 
@@ -24,9 +23,21 @@ namespace ThienPhuc_EduCenter.BLL
             // Duyệt từng lịch cũ để check thuật toán giao thời gian
             foreach (var tkbCu in dsLichCu)
             {
-                if (tkbMoi.GioBatDau < tkbCu.GioKetThuc && tkbMoi.GioKetThuc > tkbCu.GioBatDau)
+                // 1. Check trùng giờ (đã đúng)
+                bool trungGio = tkbMoi.GioBatDau < tkbCu.GioKetThuc && tkbMoi.GioKetThuc > tkbCu.GioBatDau;
+
+                // 2. Check trùng ngày học (Nếu NgayKetThuc null thì coi như học mãi mãi)
+                DateTime endMoi = tkbMoi.NgayKetThuc ?? DateTime.MaxValue;
+                DateTime endCu = tkbCu.NgayKetThuc ?? DateTime.MaxValue;
+                DateTime startMoi = tkbMoi.NgayBatDau ?? DateTime.MinValue;
+                DateTime startCu = tkbCu.NgayBatDau ?? DateTime.MinValue;
+
+                bool trungNgay = startMoi <= endCu && endMoi >= startCu;
+
+                if (trungGio && trungNgay)
                 {
-                    return $"Lỗi trùng lịch! Giáo viên/Phòng đang vướng lớp {tkbCu.MaLop} (Từ {tkbCu.GioBatDau} đến {tkbCu.GioKetThuc}).";
+                    string loi = tkbMoi.PhongHoc == tkbCu.PhongHoc ? "Phòng học" : "Giáo viên";
+                    return $"Lỗi trùng lịch! {loi} đang vướng lớp {tkbCu.MaLop} (Từ {tkbCu.GioBatDau} đến {tkbCu.GioKetThuc}).";
                 }
             }
 

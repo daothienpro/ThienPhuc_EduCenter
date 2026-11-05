@@ -1,4 +1,4 @@
-namespace ThienPhuc_EduCenter.GUI;
+﻿namespace ThienPhuc_EduCenter.GUI;
 
 static class Program
 {

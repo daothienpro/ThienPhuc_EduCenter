@@ -1,44 +1,63 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data;
 using ThienPhuc_EduCenter.DTO;
 using ThienPhuc_EduCenter.DAL;
-using System.Collections.Generic;
 
 namespace ThienPhuc_EduCenter.BLL
 {
     public class HocVienBLL
     {
         HocVienDAL dal = new HocVienDAL();
-        LopHocBLL lopBLL = new LopHocBLL(); // Gọi BLL của Lớp học để check chéo
+
+        // Khai báo thêm 2 class này để phối hợp logic check nợ
+        ChiTietDangKyDAL ctdkDal = new ChiTietDangKyDAL();
+        PhieuThuBLL ptBll = new PhieuThuBLL();
+
+        public DataTable LayDanhSach()
+        {
+            return dal.LayDanhSachHocVien();
+        }
 
         public string KiemTraVaoThemHocVien(HocVien hv)
         {
-            if (string.IsNullOrWhiteSpace(hv.TenHocVien)) return "Tên không được bỏ trống!";
+            if (string.IsNullOrWhiteSpace(hv.MaHocVien)) return "Mã học viên không được trống!";
+            if (string.IsNullOrWhiteSpace(hv.HoTen)) return "Tên học viên không được trống!";
             if (string.IsNullOrWhiteSpace(hv.SoDienThoai) || hv.SoDienThoai.Length < 10)
-                return "Số điện thoại không hợp lệ!";
+                return "Số điện thoại phải từ 10 số trở lên!";
 
-            return dal.ThemHocVien(hv) ? "Thêm học viên thành công!" : "Lỗi Database!";
+            bool ketQua = dal.ThemHocVien(hv);
+            return ketQua ? "Thêm thành công!" : "Lỗi hệ thống khi lưu Database!";
         }
 
-        public string XepLop(string maHocVien, string maLop)
+        public string KiemTraVaSuaHocVien(HocVien hv)
         {
-            // 1. Kiểm tra lớp còn chỗ không (Cross-BLL validation)
-            if (!lopBLL.ChoPhepThemHocVien(maLop))
+            if (string.IsNullOrWhiteSpace(hv.HoTen)) return "Tên không được trống!";
+            if (string.IsNullOrWhiteSpace(hv.SoDienThoai) || hv.SoDienThoai.Length < 10)
+                return "Số điện thoại phải từ 10 số trở lên!";
+
+            bool ketQua = dal.SuaHocVien(hv);
+            return ketQua ? "Sửa thành công!" : "Lỗi khi cập nhật!";
+        }
+
+        public string XoaHocVien(string maHocVien)
+        {
+            // Bước 1: Lấy danh sách tất cả các lớp mà học viên này đang học
+            DataTable dtLop = ctdkDal.LayCacLopCuaHocVien(maHocVien);
+
+            // Bước 2: Duyệt từng lớp, ném vào PhieuThuBLL để check công nợ
+            foreach (DataRow row in dtLop.Rows)
             {
-                return "Lớp này đã đủ sĩ số tối đa, không thể thêm!";
+                string maLop = row["MaLop"].ToString() ?? "";
+                decimal noCong = ptBll.TinhCongNo(maHocVien, maLop);
+
+                if (noCong > 0)
+                {
+                    return $"Từ chối xóa! Học viên đang còn nợ {noCong:N0} VNĐ ở lớp {maLop}.";
+                }
             }
 
-            // 2. Kiểm tra xem học viên đã nằm trong lớp này chưa
-            if (dal.KiemTraHocVienDaTrongLop(maHocVien, maLop))
-            {
-                return "Học viên này đã được xếp vào lớp từ trước!";
-            }
-
-            // 3. Hợp lệ thì gọi DAL lưu xuống bảng ChiTietDangKy
-            return dal.DangKyLop(maHocVien, maLop) ? "Xếp lớp thành công!" : "Lỗi hệ thống!";
+            // Bước 3: Nếu vòng lặp trót lọt (không nợ đồng nào), tiến hành xóa
+            return dal.XoaHocVien(maHocVien) ? "Xóa học viên thành công!" : "Không tìm thấy mã học viên để xóa!";
         }
     }
 }

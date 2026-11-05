@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Collections.Generic;
+﻿using System.Data;
 using ThienPhuc_EduCenter.DTO;
 using ThienPhuc_EduCenter.DAL;
 
@@ -13,31 +8,39 @@ namespace ThienPhuc_EduCenter.BLL
     {
         LopHocDAL dal = new LopHocDAL();
 
-        public string KiemTraVaTaoLop(LopHoc lop)
+        // Lấy danh sách lớp
+        public DataTable LayDanhSach()
         {
-            if (string.IsNullOrWhiteSpace(lop.TenLop))
-                return "Tên lớp không được để trống!";
-
-            if (lop.SiSoToiDa <= 0)
-                return "Sĩ số tối đa phải lớn hơn 0!";
-
-            if (lop.MucHocPhi < 0)
-                return "Học phí không được âm!";
-
-            if (lop.NgayKhaiGiang < System.DateTime.Now.Date)
-                return "Ngày khai giảng không được nhỏ hơn ngày hiện tại!";
-
-            bool ketQua = dal.TaoLopHoc(lop);
-            return ketQua ? "Tạo lớp thành công!" : "Lỗi hệ thống khi lưu Database!";
+            return dal.LayDanhSachLopHoc();
         }
 
-        // Logic check sĩ số để BLL Học Viên gọi
-        public bool ChoPhepThemHocVien(string maLop)
+        // Kiểm tra logic trước khi Thêm lớp
+        public string KiemTraVaThemLop(LopHoc lop)
         {
-            int siSoHienTai = dal.DemSoHocVienTrongLop(maLop);
-            int siSoToiDa = dal.LaySiSoToiDa(maLop);
+            if (string.IsNullOrWhiteSpace(lop.MaLop)) return "Mã lớp không được để trống!";
+            if (string.IsNullOrWhiteSpace(lop.TenLop)) return "Tên lớp không được để trống!";
+            if (lop.MucHocPhi <= 0) return "Mức học phí phải lớn hơn 0!";
+            if (lop.SiSoToiDa <= 0) return "Sĩ số tối đa phải lớn hơn 0!";
 
-            return siSoHienTai < siSoToiDa;
+            bool ketQua = dal.ThemLopHoc(lop);
+            return ketQua ? "Thêm lớp học thành công!" : "Lỗi khi lưu lớp học xuống Database!";
+        }
+
+        // Kiểm tra logic trước khi Sửa lớp
+        public string KiemTraVaSuaLop(LopHoc lop)
+        {
+            if (string.IsNullOrWhiteSpace(lop.TenLop)) return "Tên lớp không được để trống!";
+            if (lop.MucHocPhi <= 0) return "Mức học phí phải lớn hơn 0!";
+            if (lop.SiSoToiDa <= 0) return "Sĩ số tối đa phải lớn hơn 0!";
+
+            bool ketQua = dal.SualopHoc(lop);
+            return ketQua ? "Cập nhật lớp thành công!" : "Lỗi khi cập nhật lớp học!";
+        }
+
+        // Xóa lớp
+        public string XoaLopHoc(string maLop)
+        {
+            return dal.XoaLopHoc(maLop) ? "Xóa lớp thành công!" : "Không tìm thấy mã lớp để xóa!";
         }
     }
 }
