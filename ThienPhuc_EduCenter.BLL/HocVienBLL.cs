@@ -9,7 +9,7 @@ namespace ThienPhuc_EduCenter.BLL
     {
         HocVienDAL dal = new HocVienDAL();
 
-        // Khai báo thêm 2 class này để phối hợp logic check nợ
+        // Khai báo thêm 2 class check nợ
         ChiTietDangKyDAL ctdkDal = new ChiTietDangKyDAL();
         PhieuThuBLL ptBll = new PhieuThuBLL();
 
@@ -25,8 +25,20 @@ namespace ThienPhuc_EduCenter.BLL
             if (string.IsNullOrWhiteSpace(hv.SoDienThoai) || hv.SoDienThoai.Length < 10)
                 return "Số điện thoại phải từ 10 số trở lên!";
 
-            bool ketQua = dal.ThemHocVien(hv);
-            return ketQua ? "Thêm thành công!" : "Lỗi hệ thống khi lưu Database!";
+            try
+            {
+                bool ketQua = dal.ThemHocVien(hv);
+                return ketQua ? "Thêm thành công!" : "Lỗi hệ thống khi lưu Database!";
+            }
+            catch (Microsoft.Data.SqlClient.SqlException ex)
+            {
+                // Số 2627 là mã lỗi mặc định của SQL Server khi bị trùng Khóa Chính (Primary Key)
+                if (ex.Number == 2627)
+                {
+                    return $"Lỗi: Mã học viên '{hv.MaHocVien}' đã tồn tại trong hệ thống. Vui lòng nhập mã khác!";
+                }
+                return "Lỗi Database: " + ex.Message;
+            }
         }
 
         public string KiemTraVaSuaHocVien(HocVien hv)

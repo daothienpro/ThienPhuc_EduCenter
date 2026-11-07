@@ -22,8 +22,19 @@ namespace ThienPhuc_EduCenter.BLL
             if (lop.MucHocPhi <= 0) return "Mức học phí phải lớn hơn 0!";
             if (lop.SiSoToiDa <= 0) return "Sĩ số tối đa phải lớn hơn 0!";
 
-            bool ketQua = dal.ThemLopHoc(lop);
-            return ketQua ? "Thêm lớp học thành công!" : "Lỗi khi lưu lớp học xuống Database!";
+            try
+            {
+                bool ketQua = dal.ThemLopHoc(lop);
+                return ketQua ? "Thêm lớp học thành công!" : "Lỗi khi lưu lớp học xuống Database!";
+            }
+            catch (Microsoft.Data.SqlClient.SqlException ex)
+            {
+                if (ex.Number == 2627)
+                {
+                    return $"Lỗi: Mã lớp '{lop.MaLop}' đã tồn tại. Vui lòng nhập mã khác!";
+                }
+                return "Lỗi Database: " + ex.Message;
+            }
         }
 
         // Kiểm tra logic trước khi Sửa lớp
@@ -33,14 +44,33 @@ namespace ThienPhuc_EduCenter.BLL
             if (lop.MucHocPhi <= 0) return "Mức học phí phải lớn hơn 0!";
             if (lop.SiSoToiDa <= 0) return "Sĩ số tối đa phải lớn hơn 0!";
 
-            bool ketQua = dal.SualopHoc(lop);
-            return ketQua ? "Cập nhật lớp thành công!" : "Lỗi khi cập nhật lớp học!";
+            if (lop.SiSoToiDa < lop.SiSoHienTai)
+                return $"Không thể giảm sĩ số tối đa xuống {lop.SiSoToiDa} vì lớp đang có {lop.SiSoHienTai} học viên!";
+
+            try
+            {
+                bool ketQua = dal.SualopHoc(lop);
+                return ketQua ? "Cập nhật lớp thành công!" : "Lỗi khi cập nhật lớp học!";
+            }
+            catch (Exception ex)
+            {
+                return "Lỗi hệ thống: " + ex.Message;
+            }
         }
 
         // Xóa lớp
         public string XoaLopHoc(string maLop)
         {
-            return dal.XoaLopHoc(maLop) ? "Xóa lớp thành công!" : "Không tìm thấy mã lớp để xóa!";
+            try
+            {
+                return dal.XoaLopHoc(maLop) ? "Xóa lớp thành công!" : "Không tìm thấy mã lớp để xóa!";
+            }
+            catch (Microsoft.Data.SqlClient.SqlException ex)
+            {
+                if (ex.Number == 547) // Mã lỗi dính Khóa Ngoại
+                    return "Từ chối xóa! Lớp này đang có học viên ghi danh hoặc đã có lịch học.";
+                return "Lỗi Database: " + ex.Message;
+            }
         }
     }
 }

@@ -99,5 +99,27 @@ namespace ThienPhuc_EduCenter.DAL
 
             return 0;
         }
+
+        // 6. Lấy thông tin của 1 Lớp học cụ thể 
+        public DataTable LayThongTinLop(string maLop)
+        {
+            string query = "SELECT SiSoHienTai, SiSoToiDa FROM LopHoc WHERE MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", maLop)
+            };
+            return provider.ExecuteQuery(query, param);
+        }
+
+        // 7. Tự động tăng sĩ số hiện tại lên +1 khi có học viên ghi danh
+        public bool TangSiSoHienTai(string maLop)
+        {
+            string query = "UPDATE LopHoc SET SiSoHienTai = SiSoHienTai + 1 WHERE MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+                new SqlParameter("@MaLop", maLop)
+            };
+            return provider.ExecuteNonQuery(query, param) > 0;
+        }
     }
 }
