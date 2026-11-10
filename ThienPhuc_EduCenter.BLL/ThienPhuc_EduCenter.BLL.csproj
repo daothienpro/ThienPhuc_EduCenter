@@ -1,6 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Abstractions" Version="7.1.1" />
+    <PackageReference Include="Microsoft.Data.SqlClient.Internal.Logging" Version="7.1.1" />
+    <PackageReference Include="Microsoft.Data.SqlClient.SNI.runtime" Version="7.1.0" />
+    <PackageReference Include="Microsoft.SqlServer.Server" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\ThienPhuc_EduCenter.DAL\ThienPhuc_EduCenter.DAL.csproj" />
     <ProjectReference Include="..\ThienPhuc_EduCenter.DTO\ThienPhuc_EduCenter.DTO.csproj" />
   </ItemGroup>
