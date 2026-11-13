@@ -9,14 +9,8 @@ namespace ThienPhuc_EduCenter.DAL
     {
         DataProvider provider = new DataProvider();
 
-        // 1. Lấy toàn bộ danh sách lớp học
-        public DataTable LayDanhSachLopHoc()
-        {
-            string query = "SELECT * FROM LopHoc";
-            return provider.ExecuteQuery(query);
-        }
 
-        // 2. Thêm lớp học mới
+        // 1. Thêm lớp học mới
         public bool ThemLopHoc(LopHoc lop)
         {
             string query = "INSERT INTO LopHoc(MaLop, TenLop, MonHoc, KhoiHoc, GiaoVien, MucHocPhi, SiSoToiDa, SiSoHienTai, NgayKhaiGiang, NgayKetThuc, PhongHoc, TrangThai) " +
@@ -42,7 +36,7 @@ namespace ThienPhuc_EduCenter.DAL
             return result > 0;
         }
 
-        // 3. Sửa thông tin lớp học
+        // 2. Sửa thông tin lớp học
         public bool SualopHoc(LopHoc lop)
         {
             string query = "UPDATE LopHoc SET TenLop = @TenLop, MonHoc = @MonHoc, KhoiHoc = @KhoiHoc, GiaoVien = @GiaoVien, " +
@@ -68,7 +62,7 @@ namespace ThienPhuc_EduCenter.DAL
             return result > 0;
         }
 
-        // 4. Xóa lớp học
+        // 3. Xóa lớp học
         public bool XoaLopHoc(string maLop)
         {
             string query = "DELETE FROM LopHoc WHERE MaLop = @MaLop";
@@ -81,7 +75,7 @@ namespace ThienPhuc_EduCenter.DAL
             return result > 0;
         }
 
-        // 5. Lấy học phí của lớp 
+        // 4. Lấy học phí của lớp 
         public decimal LayHocPhiCuaLop(string maLop)
         {
             string query = "SELECT MucHocPhi FROM LopHoc WHERE MaLop = @MaLop";
@@ -100,6 +94,13 @@ namespace ThienPhuc_EduCenter.DAL
             return 0;
         }
 
+        // 5. Lấy toàn bộ danh sách lớp học
+        public DataTable LayDanhSachLopHoc()
+        {
+            string query = "SELECT * FROM LopHoc";
+            return provider.ExecuteQuery(query);
+        }
+
         // 6. Lấy thông tin của 1 Lớp học cụ thể 
         public DataTable LayThongTinLop(string maLop)
         {
@@ -111,7 +112,7 @@ namespace ThienPhuc_EduCenter.DAL
             return provider.ExecuteQuery(query, param);
         }
 
-        // 7. Tự động tăng sĩ số hiện tại lên +1 khi có học viên ghi danh
+        //*** 7. Tự động tăng sĩ số hiện tại lên +1 khi có học viên ghi danh
         public bool TangSiSoHienTai(string maLop)
         {
             string query = "UPDATE LopHoc SET SiSoHienTai = SiSoHienTai + 1 WHERE MaLop = @MaLop";

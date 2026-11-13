@@ -13,8 +13,7 @@ namespace ThienPhuc_EduCenter.DTO
         public int SiSoToiDa { get; set; }
         public int SiSoHienTai { get; set; }
         public DateTime NgayKhaiGiang { get; set; }
-        // Có dấu ? vì ngày kết thúc có thể chưa có (Null) dưới Database
-        public DateTime? NgayKetThuc { get; set; }
+        public DateTime? NgayKetThuc { get; set; }// Có dấu ? vì ngày kết thúc có thể chưa có (Null) dưới Database
         public string PhongHoc { get; set; } = "";
         public string TrangThai { get; set; } = "";
     }
