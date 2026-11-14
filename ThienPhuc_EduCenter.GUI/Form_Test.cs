@@ -3,9 +3,9 @@ using ThienPhuc_EduCenter.DAL;
 using ThienPhuc_EduCenter.DTO;
 
 namespace ThienPhuc_EduCenter.GUI;
-public partial class frm_Login : Form
+public partial class frm_Test : Form
 {
-    public frm_Login()
+    public frm_Test()
     {
         InitializeComponent();
     }
@@ -36,24 +36,5 @@ public partial class frm_Login : Form
             // Nếu sai chuỗi kết nối hoặc sập DB, nó sẽ báo lỗi đỏ lòm ở đây
             MessageBox.Show("Toang rồi, lỗi: " + ex.Message, "Thất bại");
         }
-    }
-
-    private void Form1_Load(object sender, EventArgs e)
-    {
-
-    }
-
-    private void frm_Login_FormClosing(object sender, FormClosingEventArgs e)
-    {
-        DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn thoát không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
-        if (result == DialogResult.Cancel)
-        {
-            e.Cancel = true;
-        }
-    }
-
-    private void btn_Thoat_Click(object sender, EventArgs e)
-    {
-            Application.Exit();
     }
 }
