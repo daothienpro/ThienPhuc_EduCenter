@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using ThienPhuc_EduCenter.DTO;
 using ThienPhuc_EduCenter.DAL;
 
@@ -8,13 +9,11 @@ namespace ThienPhuc_EduCenter.BLL
     {
         LopHocDAL dal = new LopHocDAL();
 
-        // Lấy danh sách lớp
         public DataTable LayDanhSach()
         {
             return dal.LayDanhSachLopHoc();
         }
 
-        // Kiểm tra logic trước khi Thêm lớp
         public string KiemTraVaThemLop(LopHoc lop)
         {
             if (string.IsNullOrWhiteSpace(lop.MaLop)) return "Mã lớp không được để trống!";
@@ -37,15 +36,19 @@ namespace ThienPhuc_EduCenter.BLL
             }
         }
 
-        // Kiểm tra logic trước khi Sửa lớp
         public string KiemTraVaSuaLop(LopHoc lop)
         {
             if (string.IsNullOrWhiteSpace(lop.TenLop)) return "Tên lớp không được để trống!";
             if (lop.MucHocPhi <= 0) return "Mức học phí phải lớn hơn 0!";
             if (lop.SiSoToiDa <= 0) return "Sĩ số tối đa phải lớn hơn 0!";
 
-            if (lop.SiSoToiDa < lop.SiSoHienTai)
-                return $"Không thể giảm sĩ số tối đa xuống {lop.SiSoToiDa} vì lớp đang có {lop.SiSoHienTai} học viên!";
+            DataTable dtLop = dal.LayThongTinLop(lop.MaLop);
+            if (dtLop.Rows.Count > 0)
+            {
+                int siSoThucTe = Convert.ToInt32(dtLop.Rows[0]["SiSoHienTai"]);
+                if (lop.SiSoToiDa < siSoThucTe)
+                    return $"Không thể giảm sĩ số tối đa xuống {lop.SiSoToiDa} vì lớp đang có {siSoThucTe} học viên!";
+            }
 
             try
             {
@@ -58,7 +61,6 @@ namespace ThienPhuc_EduCenter.BLL
             }
         }
 
-        // Xóa lớp
         public string XoaLopHoc(string maLop)
         {
             try
@@ -67,7 +69,7 @@ namespace ThienPhuc_EduCenter.BLL
             }
             catch (Microsoft.Data.SqlClient.SqlException ex)
             {
-                if (ex.Number == 547) // Mã lỗi dính Khóa Ngoại
+                if (ex.Number == 547)
                     return "Từ chối xóa! Lớp này đang có học viên ghi danh hoặc đã có lịch học.";
                 return "Lỗi Database: " + ex.Message;
             }

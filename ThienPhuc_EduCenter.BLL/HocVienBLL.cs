@@ -68,8 +68,17 @@ namespace ThienPhuc_EduCenter.BLL
                 }
             }
 
-            // Bước 3: Nếu vòng lặp trót lọt (không nợ đồng nào), tiến hành xóa
-            return dal.XoaHocVien(maHocVien) ? "Xóa học viên thành công!" : "Không tìm thấy mã học viên để xóa!";
+            // Bước 3 trong HocVienBLL.cs: Bọc try-catch chống lỗi Khóa Ngoại 547
+            try
+            {
+                return dal.XoaHocVien(maHocVien) ? "Xóa học viên thành công!" : "Không tìm thấy mã học viên để xóa!";
+            }
+            catch (Microsoft.Data.SqlClient.SqlException ex)
+            {
+                if (ex.Number == 547)
+                    return "Từ chối xóa! Học viên này đã có dữ liệu ghi danh lớp học hoặc phiếu thu trong hệ thống.";
+                return "Lỗi Database: " + ex.Message;
+            }
         }
     }
 }

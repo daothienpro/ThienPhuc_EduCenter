@@ -72,5 +72,27 @@ namespace ThienPhuc_EduCenter.DAL
 
             return dsLich;
         }
+
+        // 3. Lấy toàn bộ danh sách Thời khóa biểu
+        public DataTable LayDanhSachTKB()
+        {
+            string query = @"SELECT tkb.MaTKB, tkb.MaLop, lop.TenLop, tkb.GiaoVien, tkb.PhongHoc, 
+                            tkb.ThuTrongTuan, tkb.GioBatDau, tkb.GioKetThuc, 
+                            tkb.NgayBatDau, tkb.NgayKetThuc, tkb.TrangThai 
+                     FROM ThoiKhoaBieu tkb
+                     JOIN LopHoc lop ON tkb.MaLop = lop.MaLop";
+            return provider.ExecuteQuery(query);
+        }
+
+        // 4. Xóa Thời khóa biểu
+        public bool XoaTKB(string maTKB)
+        {
+            string query = "DELETE FROM ThoiKhoaBieu WHERE MaTKB = @MaTKB";
+            SqlParameter[] param = new SqlParameter[]
+            {
+        new SqlParameter("@MaTKB", maTKB)
+            };
+            return provider.ExecuteNonQuery(query, param) > 0;
+        }
     }
 }

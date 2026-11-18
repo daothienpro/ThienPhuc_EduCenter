@@ -122,5 +122,16 @@ namespace ThienPhuc_EduCenter.DAL
             };
             return provider.ExecuteNonQuery(query, param) > 0;
         }
+
+        //*** 8. Tự động giảm sĩ số hiện tại xuống -1 khi hủy ghi danh
+        public bool GiamSiSoHienTai(string maLop)
+        {
+            string query = "UPDATE LopHoc SET SiSoHienTai = SiSoHienTai - 1 WHERE MaLop = @MaLop AND SiSoHienTai > 0";
+            SqlParameter[] param = new SqlParameter[]
+            {
+        new SqlParameter("@MaLop", maLop)
+            };
+            return provider.ExecuteNonQuery(query, param) > 0;
+        }
     }
 }

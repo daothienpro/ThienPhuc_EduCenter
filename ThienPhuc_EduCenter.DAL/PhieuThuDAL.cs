@@ -53,5 +53,19 @@ namespace ThienPhuc_EduCenter.DAL
             int result = provider.ExecuteNonQuery(query, param);
             return result > 0;
         }
+
+
+        // 3. Lấy toàn bộ danh sách phiếu thu
+        public DataTable LayDanhSachPhieuThu()
+        {
+            string query = @"SELECT pt.MaPhieuThu, pt.MaHocVien, hv.HoTen, pt.MaLop, lop.TenLop, 
+                            pt.KyHoc, pt.HocPhiPhaiDong, pt.SoTienDaDong, pt.SoTienConThieu, 
+                            pt.NgayThanhToan, pt.PhuongThucThanhToan, pt.TrangThai 
+                     FROM PhieuThu pt
+                     JOIN HocVien hv ON pt.MaHocVien = hv.MaHocVien
+                     JOIN LopHoc lop ON pt.MaLop = lop.MaLop
+                     ORDER BY pt.NgayThanhToan DESC";
+            return provider.ExecuteQuery(query);
+        }
     }
 }

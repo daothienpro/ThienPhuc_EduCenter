@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data;
 using ThienPhuc_EduCenter.DAL;
+using ThienPhuc_EduCenter.DTO;
 
 namespace ThienPhuc_EduCenter.BLL
 {
@@ -13,19 +12,18 @@ namespace ThienPhuc_EduCenter.BLL
 
         public string TaoLichHoc(ThoiKhoaBieu tkbMoi)
         {
+            if (string.IsNullOrWhiteSpace(tkbMoi.MaTKB))
+                return "Mã thời khóa biểu không được để trống!";
+
             if (tkbMoi.GioBatDau >= tkbMoi.GioKetThuc)
                 return "Giờ kết thúc phải lớn hơn giờ bắt đầu!";
 
-            // Lấy tất cả các lịch học trong cùng một THỨ của cái PHÒNG và GIÁO VIÊN đó
             List<ThoiKhoaBieu> dsLichCu = dal.LayLichTheoPhongVaGiaoVien(tkbMoi.PhongHoc, tkbMoi.GiaoVien, tkbMoi.ThuTrongTuan);
 
-            // Duyệt từng lịch cũ để check thuật toán giao thời gian
             foreach (var tkbCu in dsLichCu)
             {
-                // 1. Check trùng giờ (đã đúng)
                 bool trungGio = tkbMoi.GioBatDau < tkbCu.GioKetThuc && tkbMoi.GioKetThuc > tkbCu.GioBatDau;
 
-                // 2. Check trùng ngày học (Nếu NgayKetThuc null thì coi như học mãi mãi)
                 DateTime endMoi = tkbMoi.NgayKetThuc ?? DateTime.MaxValue;
                 DateTime endCu = tkbCu.NgayKetThuc ?? DateTime.MaxValue;
                 DateTime startMoi = tkbMoi.NgayBatDau ?? DateTime.MinValue;
@@ -40,8 +38,36 @@ namespace ThienPhuc_EduCenter.BLL
                 }
             }
 
-            // Nếu vòng lặp chạy xong mà không bị return (không trùng), tiến hành lưu
-            return dal.ThemTKB(tkbMoi) ? "Lưu thời khóa biểu thành công!" : "Lỗi lưu DB!";
+            try
+            {
+                return dal.ThemTKB(tkbMoi) ? "Lưu thời khóa biểu thành công!" : "Lỗi lưu DB!";
+            }
+            catch (Microsoft.Data.SqlClient.SqlException ex)
+            {
+                if (ex.Number == 2627) return $"Lỗi: Mã thời khóa biểu '{tkbMoi.MaTKB}' đã tồn tại!";
+                if (ex.Number == 547) return $"Lỗi: Mã lớp '{tkbMoi.MaLop}' không tồn tại!";
+                return "Lỗi Database: " + ex.Message;
+            }
+        }
+
+        public DataTable LayDanhSach()
+        {
+            return dal.LayDanhSachTKB();
+        }
+
+        public string XoaTKB(string maTKB)
+        {
+            if (string.IsNullOrWhiteSpace(maTKB))
+                return "Vui lòng chọn lịch học cần xóa!";
+
+            try
+            {
+                return dal.XoaTKB(maTKB) ? "Xóa thời khóa biểu thành công!" : "Không tìm thấy mã thời khóa biểu để xóa!";
+            }
+            catch (Exception ex)
+            {
+                return "Lỗi hệ thống: " + ex.Message;
+            }
         }
     }
 }

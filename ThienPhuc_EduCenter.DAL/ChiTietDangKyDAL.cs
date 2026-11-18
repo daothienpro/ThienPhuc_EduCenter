@@ -52,5 +52,31 @@ namespace ThienPhuc_EduCenter.DAL
             };
             return provider.ExecuteQuery(query, param);
         }
+
+        // 4. Xóa ghi danh (Dùng cho chức năng Hủy ghi danh)
+        public bool XoaDangKy(string maHocVien, string maLop)
+        {
+            string query = "DELETE FROM ChiTietDangKy WHERE MaHocVien = @MaHocVien AND MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+        new SqlParameter("@MaHocVien", maHocVien),
+        new SqlParameter("@MaLop", maLop)
+            };
+            return provider.ExecuteNonQuery(query, param) > 0;
+        }
+
+        // 5. Lấy danh sách học viên đang học trong 1 lớp cụ thể
+        public DataTable LayDanhSachHocVienTrongLop(string maLop)
+        {
+            string query = @"SELECT dk.MaChiTietDK, hv.MaHocVien, hv.HoTen, hv.SoDienThoai, dk.NgayBatDau, dk.TrangThaiHocTap 
+                     FROM ChiTietDangKy dk 
+                     JOIN HocVien hv ON dk.MaHocVien = hv.MaHocVien 
+                     WHERE dk.MaLop = @MaLop";
+            SqlParameter[] param = new SqlParameter[]
+            {
+        new SqlParameter("@MaLop", maLop)
+            };
+            return provider.ExecuteQuery(query, param);
+        }
     }
 }

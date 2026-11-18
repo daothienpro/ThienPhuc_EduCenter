@@ -8,7 +8,8 @@ namespace ThienPhuc_EduCenter.BLL
     public class ChiTietDangKyBLL
     {
         ChiTietDangKyDAL dal = new ChiTietDangKyDAL();
-        LopHocDAL lopHocDal = new LopHocDAL(); // Gọi DAL của Lớp Học sang để xài ké
+        LopHocDAL lopHocDal = new LopHocDAL(); // Gọi DAL của Lớp Học 
+        PhieuThuDAL ptDal = new PhieuThuDAL();
 
         public string GhiDanhHocVien(ChiTietDangKy ctdk)
         {
@@ -17,7 +18,7 @@ namespace ThienPhuc_EduCenter.BLL
             if (string.IsNullOrWhiteSpace(ctdk.MaLop)) return "Chưa chọn lớp học!";
 
             // 1. Chặn đăng ký trùng lớp
-            if (dal.KiemTraDaGhiDanh(ctdk.MaHocVien, ctdk.MaLop))
+            if (dal.KiemTraDangKy(ctdk.MaHocVien, ctdk.MaLop))
             {
                 return "Lỗi: Học viên này đã được xếp vào lớp học này từ trước!";
             }
@@ -56,6 +57,39 @@ namespace ThienPhuc_EduCenter.BLL
                 if (ex.Number == 2627) return "Lỗi: Mã ghi danh này đã tồn tại!";
                 return "Lỗi Database: " + ex.Message;
             }
+        }
+        // Hủy ghi danh (Chặn nếu đã đóng tiền, ngược lại thì xóa và giảm sĩ số -1)
+        public string HuyGhiDanh(string maHocVien, string maLop)
+        {
+            if (string.IsNullOrWhiteSpace(maHocVien) || string.IsNullOrWhiteSpace(maLop))
+                return "Vui lòng chọn đầy đủ học viên và lớp học cần hủy!";
+
+            decimal tongDaDong = ptDal.TinhTongTienDaDong(maHocVien, maLop);
+            if (tongDaDong > 0)
+            {
+                return $"Từ chối hủy ghi danh! Học viên đã đóng {tongDaDong:N0} VNĐ cho lớp này. Vui lòng xử lý hoàn phí trước.";
+            }
+
+            try
+            {
+                bool ketQua = dal.XoaDangKy(maHocVien, maLop);
+                if (ketQua)
+                {
+                    lopHocDal.GiamSiSoHienTai(maLop);
+                    return "Hủy ghi danh thành công!";
+                }
+                return "Không tìm thấy dữ liệu ghi danh để hủy!";
+            }
+            catch (Exception ex)
+            {
+                return "Lỗi hệ thống: " + ex.Message;
+            }
+        }
+
+        // Lấy danh sách học viên của 1 lớp đổ lên GUI
+        public DataTable LayDanhSachHocVienTrongLop(string maLop)
+        {
+            return dal.LayDanhSachHocVienTrongLop(maLop);
         }
     }
 }
