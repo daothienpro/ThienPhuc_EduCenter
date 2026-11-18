@@ -29,7 +29,7 @@ namespace ThienPhuc_EduCenter.DAL
         }
 
         // 2. Kiểm tra chống trùng (Học viên đã học lớp này chưa)
-        public bool KiemTraDaGhiDanh(string maHocVien, string maLop)
+        public bool KiemTraDangKy(string maHocVien, string maLop)
         {
             string query = "SELECT COUNT(*) FROM ChiTietDangKy WHERE MaHocVien = @MaHocVien AND MaLop = @MaLop";
             SqlParameter[] param = new SqlParameter[]
