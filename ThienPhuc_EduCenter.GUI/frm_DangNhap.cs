@@ -28,6 +28,8 @@ namespace ThienPhuc_EduCenter.GUI
 
         private void frm_DangNhap_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (e.CloseReason == CloseReason.ApplicationExitCall) return;
+
             DialogResult result = MessageBox.Show("Bạn có chắc chắn muốn thoát không!", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
             if (result == DialogResult.Cancel)
             {
@@ -61,7 +63,7 @@ namespace ThienPhuc_EduCenter.GUI
             }
 
             this.Hide();
-            using (frm_DashBoard frm = new frm_DashBoard())
+            using (frm_TrangChu  frm = new frm_TrangChu())
             {
                 frm.ShowDialog();
             }
