@@ -428,8 +428,7 @@ namespace ThienPhuc_EduCenter.GUI
             }
             else if (btn == btn_MenuLopHoc)
             {
-                // MoFormCon(new frm_LopHoc(), btn, "Quản lý Lớp học");
-                MessageBox.Show("Sẵn sàng nối Form Quản lý Lớp học vào đây!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MoFormCon(new frm_LopHoc(), btn, "Quản lý Lớp học");
             }
             else if (btn == btn_MenuGhiDanh)
             {
