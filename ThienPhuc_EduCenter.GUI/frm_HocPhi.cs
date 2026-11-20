@@ -25,7 +25,10 @@ namespace ThienPhuc_EduCenter.GUI
         private bool _dangNapDuLieu = false;
         private decimal _noHienTai = 0;
 
-
+        public frm_HocPhi()
+        {
+            InitializeComponent();
+        }
         private void frm_HocPhi_Load(object? sender, EventArgs e)
         {
             cbo_KyHoc.SelectedIndex = 0;

@@ -60,7 +60,6 @@
             pnl_TopWrapper = new Panel();
             pnl_FormCard = new Panel();
             tlp_Fields = new TableLayoutPanel();
-            lbl_ChiTietNo = new Label();
             lbl_MaPT = new Label();
             txt_MaPT = new TextBox();
             lbl_LopHoc = new Label();
@@ -80,6 +79,7 @@
             lbl_ConNo = new Label();
             txt_ConNo = new TextBox();
             lbl_ChiTietNoTitle = new Label();
+            lbl_ChiTietNo = new Label();
             flp_Buttons = new FlowLayoutPanel();
             btn_ThuTien = new Button();
             btn_DienDuNo = new Button();
@@ -166,19 +166,6 @@
             tlp_Fields.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             tlp_Fields.Size = new Size(1038, 171);
             tlp_Fields.TabIndex = 0;
-            // 
-            // lbl_ChiTietNo
-            // 
-            tlp_Fields.SetColumnSpan(lbl_ChiTietNo, 5);
-            lbl_ChiTietNo.Dock = DockStyle.Fill;
-            lbl_ChiTietNo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lbl_ChiTietNo.ForeColor = Color.FromArgb(24, 38, 62);
-            lbl_ChiTietNo.Location = new Point(128, 126);
-            lbl_ChiTietNo.Name = "lbl_ChiTietNo";
-            lbl_ChiTietNo.Size = new Size(907, 45);
-            lbl_ChiTietNo.TabIndex = 19;
-            lbl_ChiTietNo.Text = "Chọn lớp học và học viên đã ghi danh để tra cứu công nợ.";
-            lbl_ChiTietNo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl_MaPT
             // 
@@ -399,6 +386,19 @@
             lbl_ChiTietNoTitle.TabIndex = 18;
             lbl_ChiTietNoTitle.Text = "Tình trạng công nợ:";
             lbl_ChiTietNoTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lbl_ChiTietNo
+            // 
+            tlp_Fields.SetColumnSpan(lbl_ChiTietNo, 5);
+            lbl_ChiTietNo.Dock = DockStyle.Fill;
+            lbl_ChiTietNo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lbl_ChiTietNo.ForeColor = Color.FromArgb(24, 38, 62);
+            lbl_ChiTietNo.Location = new Point(128, 126);
+            lbl_ChiTietNo.Name = "lbl_ChiTietNo";
+            lbl_ChiTietNo.Size = new Size(907, 45);
+            lbl_ChiTietNo.TabIndex = 19;
+            lbl_ChiTietNo.Text = "Chọn lớp học và học viên đã ghi danh để tra cứu công nợ.";
+            lbl_ChiTietNo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // flp_Buttons
             // 
