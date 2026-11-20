@@ -39,8 +39,26 @@ namespace ThienPhuc_EduCenter.GUI
                 lbl_XinChao.Text = $"Xin chào, {TaiKhoanBLL.TaiKhoanHienTai.HoTenHienThi}";
             }
 
+            CanGiuaKhungLich();
             _ngayDauTuan = LayThuHaiCuaTuan(DateTime.Today);
             TaiDuLieuVaVeLich();
+        }
+
+        private void pnl_TrangChuView_Resize(object? sender, EventArgs e)
+        {
+            CanGiuaKhungLich();
+        }
+
+        private void CanGiuaKhungLich()
+        {
+            int marginX = Math.Max(42, (int)(pnl_TrangChuView.Width * 0.065));
+            int marginY = Math.Max(26, (int)(pnl_TrangChuView.Height * 0.055));
+            pnl_LichCard.SetBounds(
+                marginX,
+                marginY,
+                Math.Max(760, pnl_TrangChuView.Width - marginX * 2),
+                Math.Max(420, pnl_TrangChuView.Height - marginY * 2)
+            );
         }
 
         // =====================================================================
@@ -245,7 +263,7 @@ namespace ThienPhuc_EduCenter.GUI
 
             Button btnCard = new Button
             {
-                Width = 148,
+                Width = 122,
                 Height = 64,
                 BackColor = mauNen[rowCa],
                 ForeColor = mauChu[rowCa],
@@ -355,10 +373,12 @@ namespace ThienPhuc_EduCenter.GUI
             Button[] dsMenu = { btn_MenuTrangChu, btn_MenuHocVien, btn_MenuLopHoc, btn_MenuGhiDanh, btn_MenuTKB, btn_MenuHocPhi };
             foreach (Button b in dsMenu)
             {
-                b.BackColor = Color.FromArgb(24, 52, 94);
+                b.BackColor = Color.FromArgb(34, 52, 82);
+                b.FlatAppearance.BorderColor = Color.FromArgb(56, 78, 115);
                 b.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             }
             btnChon.BackColor = Color.FromArgb(0, 120, 215);
+            btnChon.FlatAppearance.BorderColor = Color.FromArgb(120, 195, 255);
             btnChon.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         }
 

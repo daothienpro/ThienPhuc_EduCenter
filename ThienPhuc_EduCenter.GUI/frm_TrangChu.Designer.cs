@@ -28,442 +28,407 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnl_Sidebar = new Panel();
-            btn_MenuHocPhi = new Button();
-            btn_MenuTKB = new Button();
-            btn_MenuGhiDanh = new Button();
-            btn_MenuLopHoc = new Button();
-            btn_MenuHocVien = new Button();
-            btn_MenuTrangChu = new Button();
-            pnl_Brand = new Panel();
-            lbl_Brand = new Label();
-            pnl_Header = new Panel();
-            btn_DangXuat = new Button();
-            btn_DoiMatKhau = new Button();
-            lbl_XinChao = new Label();
-            lbl_TieuDeTrang = new Label();
-            pnl_MainContent = new Panel();
-            pnl_TrangChuView = new Panel();
-            tlp_LichTuan = new TableLayoutPanel();
-            pnl_TuanToolbar = new Panel();
-            btn_LamMoi = new Button();
-            txt_TimLich = new TextBox();
-            lbl_KhoangTuan = new Label();
-            btn_TuanSau = new Button();
-            btn_HomNay = new Button();
-            btn_TuanTruoc = new Button();
-            pnl_Footer = new Panel();
-            lbl_ThongTinTT = new Label();
-            pnl_Sidebar.SuspendLayout();
-            pnl_Brand.SuspendLayout();
-            pnl_Header.SuspendLayout();
-            pnl_MainContent.SuspendLayout();
-            pnl_TrangChuView.SuspendLayout();
-            pnl_TuanToolbar.SuspendLayout();
-            pnl_Footer.SuspendLayout();
-            SuspendLayout();
+            this.pnl_Sidebar = new System.Windows.Forms.Panel();
+            this.flp_Menu = new System.Windows.Forms.FlowLayoutPanel();
+            this.btn_MenuTrangChu = new System.Windows.Forms.Button();
+            this.btn_MenuHocVien = new System.Windows.Forms.Button();
+            this.btn_MenuLopHoc = new System.Windows.Forms.Button();
+            this.btn_MenuGhiDanh = new System.Windows.Forms.Button();
+            this.btn_MenuTKB = new System.Windows.Forms.Button();
+            this.btn_MenuHocPhi = new System.Windows.Forms.Button();
+            this.pnl_Brand = new System.Windows.Forms.Panel();
+            this.lbl_Brand = new System.Windows.Forms.Label();
+            this.pnl_Header = new System.Windows.Forms.Panel();
+            this.btn_DangXuat = new System.Windows.Forms.Button();
+            this.pnl_HeadGap = new System.Windows.Forms.Panel();
+            this.btn_DoiMatKhau = new System.Windows.Forms.Button();
+            this.lbl_XinChao = new System.Windows.Forms.Label();
+            this.lbl_TieuDeTrang = new System.Windows.Forms.Label();
+            this.pnl_MainContent = new System.Windows.Forms.Panel();
+            this.pnl_TrangChuView = new System.Windows.Forms.Panel();
+            this.pnl_LichCard = new System.Windows.Forms.Panel();
+            this.tlp_LichTuan = new System.Windows.Forms.TableLayoutPanel();
+            this.flp_TuanToolbar = new System.Windows.Forms.FlowLayoutPanel();
+            this.btn_TuanTruoc = new System.Windows.Forms.Button();
+            this.btn_HomNay = new System.Windows.Forms.Button();
+            this.btn_TuanSau = new System.Windows.Forms.Button();
+            this.lbl_KhoangTuan = new System.Windows.Forms.Label();
+            this.txt_TimLich = new System.Windows.Forms.TextBox();
+            this.btn_LamMoi = new System.Windows.Forms.Button();
+            this.pnl_Footer = new System.Windows.Forms.Panel();
+            this.lbl_ThongTinTT = new System.Windows.Forms.Label();
+
+            this.pnl_Sidebar.SuspendLayout();
+            this.flp_Menu.SuspendLayout();
+            this.pnl_Brand.SuspendLayout();
+            this.pnl_Header.SuspendLayout();
+            this.pnl_MainContent.SuspendLayout();
+            this.pnl_TrangChuView.SuspendLayout();
+            this.pnl_LichCard.SuspendLayout();
+            this.flp_TuanToolbar.SuspendLayout();
+            this.pnl_Footer.SuspendLayout();
+            this.SuspendLayout();
+
             // 
-            // pnl_Sidebar
+            // pnl_Sidebar (Menu khối bên trái)
             // 
-            pnl_Sidebar.BackColor = Color.FromArgb(24, 52, 94);
-            pnl_Sidebar.Controls.Add(btn_MenuHocPhi);
-            pnl_Sidebar.Controls.Add(btn_MenuTKB);
-            pnl_Sidebar.Controls.Add(btn_MenuGhiDanh);
-            pnl_Sidebar.Controls.Add(btn_MenuLopHoc);
-            pnl_Sidebar.Controls.Add(btn_MenuHocVien);
-            pnl_Sidebar.Controls.Add(btn_MenuTrangChu);
-            pnl_Sidebar.Controls.Add(pnl_Brand);
-            pnl_Sidebar.Dock = DockStyle.Left;
-            pnl_Sidebar.Location = new Point(0, 0);
-            pnl_Sidebar.Name = "pnl_Sidebar";
-            pnl_Sidebar.Size = new Size(225, 720);
-            pnl_Sidebar.TabIndex = 3;
+            this.pnl_Sidebar.BackColor = System.Drawing.Color.FromArgb(24, 38, 62);
+            this.pnl_Sidebar.Controls.Add(this.flp_Menu);
+            this.pnl_Sidebar.Controls.Add(this.pnl_Brand);
+            this.pnl_Sidebar.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnl_Sidebar.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Sidebar.Name = "pnl_Sidebar";
+            this.pnl_Sidebar.Size = new System.Drawing.Size(255, 768);
+
+            this.pnl_Brand.BackColor = System.Drawing.Color.FromArgb(16, 27, 46);
+            this.pnl_Brand.Controls.Add(this.lbl_Brand);
+            this.pnl_Brand.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnl_Brand.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Brand.Name = "pnl_Brand";
+            this.pnl_Brand.Size = new System.Drawing.Size(255, 68);
+
+            this.lbl_Brand.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lbl_Brand.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lbl_Brand.ForeColor = System.Drawing.Color.White;
+            this.lbl_Brand.Name = "lbl_Brand";
+            this.lbl_Brand.Text = "THIỆN PHÚC EDU";
+            this.lbl_Brand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.flp_Menu.BackColor = System.Drawing.Color.FromArgb(24, 38, 62);
+            this.flp_Menu.Controls.Add(this.btn_MenuTrangChu);
+            this.flp_Menu.Controls.Add(this.btn_MenuHocVien);
+            this.flp_Menu.Controls.Add(this.btn_MenuLopHoc);
+            this.flp_Menu.Controls.Add(this.btn_MenuGhiDanh);
+            this.flp_Menu.Controls.Add(this.btn_MenuTKB);
+            this.flp_Menu.Controls.Add(this.btn_MenuHocPhi);
+            this.flp_Menu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flp_Menu.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flp_Menu.Location = new System.Drawing.Point(0, 68);
+            this.flp_Menu.Name = "flp_Menu";
+            this.flp_Menu.Padding = new System.Windows.Forms.Padding(12, 16, 12, 12);
+            this.flp_Menu.Size = new System.Drawing.Size(255, 700);
+            this.flp_Menu.WrapContents = false;
+
+            // Các khối phân hệ
+            this.btn_MenuTrangChu.BackColor = System.Drawing.Color.FromArgb(0, 120, 215);
+            this.btn_MenuTrangChu.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuTrangChu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(120, 195, 255);
+            this.btn_MenuTrangChu.FlatAppearance.BorderSize = 1;
+            this.btn_MenuTrangChu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuTrangChu.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btn_MenuTrangChu.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuTrangChu.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuTrangChu.Name = "btn_MenuTrangChu";
+            this.btn_MenuTrangChu.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuTrangChu.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuTrangChu.Text = "🏠  Trang chủ (Lịch tuần)";
+            this.btn_MenuTrangChu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuTrangChu.Click += new System.EventHandler(this.btn_MenuTrangChu_Click);
+
+            this.btn_MenuHocVien.BackColor = System.Drawing.Color.FromArgb(34, 52, 82);
+            this.btn_MenuHocVien.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuHocVien.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(56, 78, 115);
+            this.btn_MenuHocVien.FlatAppearance.BorderSize = 1;
+            this.btn_MenuHocVien.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuHocVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_MenuHocVien.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuHocVien.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuHocVien.Name = "btn_MenuHocVien";
+            this.btn_MenuHocVien.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuHocVien.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuHocVien.Text = "🎓  Quản lý Học viên";
+            this.btn_MenuHocVien.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuHocVien.Click += new System.EventHandler(this.btn_MenuPhanHe_Click);
+
+            this.btn_MenuLopHoc.BackColor = System.Drawing.Color.FromArgb(34, 52, 82);
+            this.btn_MenuLopHoc.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuLopHoc.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(56, 78, 115);
+            this.btn_MenuLopHoc.FlatAppearance.BorderSize = 1;
+            this.btn_MenuLopHoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuLopHoc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_MenuLopHoc.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuLopHoc.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuLopHoc.Name = "btn_MenuLopHoc";
+            this.btn_MenuLopHoc.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuLopHoc.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuLopHoc.Text = "🏫  Quản lý Lớp học";
+            this.btn_MenuLopHoc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuLopHoc.Click += new System.EventHandler(this.btn_MenuPhanHe_Click);
+
+            this.btn_MenuGhiDanh.BackColor = System.Drawing.Color.FromArgb(34, 52, 82);
+            this.btn_MenuGhiDanh.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuGhiDanh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(56, 78, 115);
+            this.btn_MenuGhiDanh.FlatAppearance.BorderSize = 1;
+            this.btn_MenuGhiDanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuGhiDanh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_MenuGhiDanh.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuGhiDanh.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuGhiDanh.Name = "btn_MenuGhiDanh";
+            this.btn_MenuGhiDanh.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuGhiDanh.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuGhiDanh.Text = "📝  Quản lý Ghi danh";
+            this.btn_MenuGhiDanh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuGhiDanh.Click += new System.EventHandler(this.btn_MenuPhanHe_Click);
+
+            this.btn_MenuTKB.BackColor = System.Drawing.Color.FromArgb(34, 52, 82);
+            this.btn_MenuTKB.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuTKB.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(56, 78, 115);
+            this.btn_MenuTKB.FlatAppearance.BorderSize = 1;
+            this.btn_MenuTKB.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuTKB.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_MenuTKB.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuTKB.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuTKB.Name = "btn_MenuTKB";
+            this.btn_MenuTKB.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuTKB.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuTKB.Text = "📅  Quản lý Thời khóa biểu";
+            this.btn_MenuTKB.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuTKB.Click += new System.EventHandler(this.btn_MenuPhanHe_Click);
+
+            this.btn_MenuHocPhi.BackColor = System.Drawing.Color.FromArgb(34, 52, 82);
+            this.btn_MenuHocPhi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuHocPhi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(56, 78, 115);
+            this.btn_MenuHocPhi.FlatAppearance.BorderSize = 1;
+            this.btn_MenuHocPhi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MenuHocPhi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_MenuHocPhi.ForeColor = System.Drawing.Color.White;
+            this.btn_MenuHocPhi.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.btn_MenuHocPhi.Name = "btn_MenuHocPhi";
+            this.btn_MenuHocPhi.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            this.btn_MenuHocPhi.Size = new System.Drawing.Size(229, 52);
+            this.btn_MenuHocPhi.Text = "💰  Quản lý Học phí";
+            this.btn_MenuHocPhi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_MenuHocPhi.Click += new System.EventHandler(this.btn_MenuPhanHe_Click);
+
             // 
-            // btn_MenuHocPhi
+            // pnl_Header (Thanh tiêu đề & tài khoản đủ chiều cao không bị cắt chữ)
             // 
-            btn_MenuHocPhi.BackColor = Color.FromArgb(24, 52, 94);
-            btn_MenuHocPhi.Dock = DockStyle.Top;
-            btn_MenuHocPhi.FlatAppearance.BorderSize = 0;
-            btn_MenuHocPhi.FlatStyle = FlatStyle.Flat;
-            btn_MenuHocPhi.Font = new Font("Segoe UI", 9.5F);
-            btn_MenuHocPhi.ForeColor = Color.White;
-            btn_MenuHocPhi.Location = new Point(0, 290);
-            btn_MenuHocPhi.Name = "btn_MenuHocPhi";
-            btn_MenuHocPhi.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuHocPhi.Size = new Size(225, 46);
-            btn_MenuHocPhi.TabIndex = 0;
-            btn_MenuHocPhi.Text = "Quản lý Học phí";
-            btn_MenuHocPhi.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuHocPhi.UseVisualStyleBackColor = false;
-            btn_MenuHocPhi.Click += btn_MenuPhanHe_Click;
-            // 
-            // btn_MenuTKB
-            // 
-            btn_MenuTKB.BackColor = Color.FromArgb(24, 52, 94);
-            btn_MenuTKB.Dock = DockStyle.Top;
-            btn_MenuTKB.FlatAppearance.BorderSize = 0;
-            btn_MenuTKB.FlatStyle = FlatStyle.Flat;
-            btn_MenuTKB.Font = new Font("Segoe UI", 9.5F);
-            btn_MenuTKB.ForeColor = Color.White;
-            btn_MenuTKB.Location = new Point(0, 244);
-            btn_MenuTKB.Name = "btn_MenuTKB";
-            btn_MenuTKB.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuTKB.Size = new Size(225, 46);
-            btn_MenuTKB.TabIndex = 1;
-            btn_MenuTKB.Text = "Quản lý Thời khóa biểu";
-            btn_MenuTKB.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuTKB.UseVisualStyleBackColor = false;
-            btn_MenuTKB.Click += btn_MenuPhanHe_Click;
-            // 
-            // btn_MenuGhiDanh
-            // 
-            btn_MenuGhiDanh.BackColor = Color.FromArgb(24, 52, 94);
-            btn_MenuGhiDanh.Dock = DockStyle.Top;
-            btn_MenuGhiDanh.FlatAppearance.BorderSize = 0;
-            btn_MenuGhiDanh.FlatStyle = FlatStyle.Flat;
-            btn_MenuGhiDanh.Font = new Font("Segoe UI", 9.5F);
-            btn_MenuGhiDanh.ForeColor = Color.White;
-            btn_MenuGhiDanh.Location = new Point(0, 198);
-            btn_MenuGhiDanh.Name = "btn_MenuGhiDanh";
-            btn_MenuGhiDanh.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuGhiDanh.Size = new Size(225, 46);
-            btn_MenuGhiDanh.TabIndex = 2;
-            btn_MenuGhiDanh.Text = "Quản lý Ghi danh";
-            btn_MenuGhiDanh.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuGhiDanh.UseVisualStyleBackColor = false;
-            btn_MenuGhiDanh.Click += btn_MenuPhanHe_Click;
-            // 
-            // btn_MenuLopHoc
-            // 
-            btn_MenuLopHoc.BackColor = Color.FromArgb(24, 52, 94);
-            btn_MenuLopHoc.Dock = DockStyle.Top;
-            btn_MenuLopHoc.FlatAppearance.BorderSize = 0;
-            btn_MenuLopHoc.FlatStyle = FlatStyle.Flat;
-            btn_MenuLopHoc.Font = new Font("Segoe UI", 9.5F);
-            btn_MenuLopHoc.ForeColor = Color.White;
-            btn_MenuLopHoc.Location = new Point(0, 152);
-            btn_MenuLopHoc.Name = "btn_MenuLopHoc";
-            btn_MenuLopHoc.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuLopHoc.Size = new Size(225, 46);
-            btn_MenuLopHoc.TabIndex = 3;
-            btn_MenuLopHoc.Text = "Quản lý Lớp học";
-            btn_MenuLopHoc.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuLopHoc.UseVisualStyleBackColor = false;
-            btn_MenuLopHoc.Click += btn_MenuPhanHe_Click;
-            // 
-            // btn_MenuHocVien
-            // 
-            btn_MenuHocVien.BackColor = Color.FromArgb(24, 52, 94);
-            btn_MenuHocVien.Dock = DockStyle.Top;
-            btn_MenuHocVien.FlatAppearance.BorderSize = 0;
-            btn_MenuHocVien.FlatStyle = FlatStyle.Flat;
-            btn_MenuHocVien.Font = new Font("Segoe UI", 9.5F);
-            btn_MenuHocVien.ForeColor = Color.White;
-            btn_MenuHocVien.Location = new Point(0, 106);
-            btn_MenuHocVien.Name = "btn_MenuHocVien";
-            btn_MenuHocVien.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuHocVien.Size = new Size(225, 46);
-            btn_MenuHocVien.TabIndex = 4;
-            btn_MenuHocVien.Text = "Quản lý Học viên";
-            btn_MenuHocVien.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuHocVien.UseVisualStyleBackColor = false;
-            btn_MenuHocVien.Click += btn_MenuPhanHe_Click;
-            // 
-            // btn_MenuTrangChu
-            // 
-            btn_MenuTrangChu.BackColor = Color.FromArgb(0, 120, 215);
-            btn_MenuTrangChu.Dock = DockStyle.Top;
-            btn_MenuTrangChu.FlatAppearance.BorderSize = 0;
-            btn_MenuTrangChu.FlatStyle = FlatStyle.Flat;
-            btn_MenuTrangChu.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btn_MenuTrangChu.ForeColor = Color.White;
-            btn_MenuTrangChu.Location = new Point(0, 60);
-            btn_MenuTrangChu.Name = "btn_MenuTrangChu";
-            btn_MenuTrangChu.Padding = new Padding(16, 0, 0, 0);
-            btn_MenuTrangChu.Size = new Size(225, 46);
-            btn_MenuTrangChu.TabIndex = 5;
-            btn_MenuTrangChu.Text = "Trang chủ (Lịch tuần)";
-            btn_MenuTrangChu.TextAlign = ContentAlignment.MiddleLeft;
-            btn_MenuTrangChu.UseVisualStyleBackColor = false;
-            btn_MenuTrangChu.Click += btn_MenuTrangChu_Click;
-            // 
-            // pnl_Brand
-            // 
-            pnl_Brand.BackColor = Color.FromArgb(16, 37, 68);
-            pnl_Brand.Controls.Add(lbl_Brand);
-            pnl_Brand.Dock = DockStyle.Top;
-            pnl_Brand.Location = new Point(0, 0);
-            pnl_Brand.Name = "pnl_Brand";
-            pnl_Brand.Size = new Size(225, 60);
-            pnl_Brand.TabIndex = 6;
-            // 
-            // lbl_Brand
-            // 
-            lbl_Brand.Dock = DockStyle.Fill;
-            lbl_Brand.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lbl_Brand.ForeColor = Color.White;
-            lbl_Brand.Location = new Point(0, 0);
-            lbl_Brand.Name = "lbl_Brand";
-            lbl_Brand.Size = new Size(225, 60);
-            lbl_Brand.TabIndex = 0;
-            lbl_Brand.Text = "THIỆN PHÚC EDU";
-            lbl_Brand.TextAlign = ContentAlignment.MiddleCenter;
-            lbl_Brand.Click += lbl_Brand_Click;
-            // 
-            // pnl_Header
-            // 
-            pnl_Header.BackColor = Color.White;
-            pnl_Header.Controls.Add(btn_DangXuat);
-            pnl_Header.Controls.Add(btn_DoiMatKhau);
-            pnl_Header.Controls.Add(lbl_XinChao);
-            pnl_Header.Controls.Add(lbl_TieuDeTrang);
-            pnl_Header.Dock = DockStyle.Top;
-            pnl_Header.Location = new Point(225, 0);
-            pnl_Header.Name = "pnl_Header";
-            pnl_Header.Padding = new Padding(15, 12, 15, 12);
-            pnl_Header.Size = new Size(1055, 60);
-            pnl_Header.TabIndex = 2;
-            // 
-            // btn_DangXuat
-            // 
-            btn_DangXuat.BackColor = Color.FromArgb(220, 53, 69);
-            btn_DangXuat.Dock = DockStyle.Right;
-            btn_DangXuat.FlatAppearance.BorderSize = 0;
-            btn_DangXuat.FlatStyle = FlatStyle.Flat;
-            btn_DangXuat.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btn_DangXuat.ForeColor = Color.White;
-            btn_DangXuat.Location = new Point(600, 12);
-            btn_DangXuat.Name = "btn_DangXuat";
-            btn_DangXuat.Size = new Size(95, 36);
-            btn_DangXuat.TabIndex = 0;
-            btn_DangXuat.Text = "Đăng xuất";
-            btn_DangXuat.UseVisualStyleBackColor = false;
-            btn_DangXuat.Click += btn_DangXuat_Click;
-            // 
-            // btn_DoiMatKhau
-            // 
-            btn_DoiMatKhau.BackColor = Color.FromArgb(240, 244, 248);
-            btn_DoiMatKhau.Dock = DockStyle.Right;
-            btn_DoiMatKhau.FlatAppearance.BorderColor = Color.Silver;
-            btn_DoiMatKhau.FlatStyle = FlatStyle.Flat;
-            btn_DoiMatKhau.Font = new Font("Segoe UI", 9F);
-            btn_DoiMatKhau.Location = new Point(695, 12);
-            btn_DoiMatKhau.Name = "btn_DoiMatKhau";
-            btn_DoiMatKhau.Size = new Size(105, 36);
-            btn_DoiMatKhau.TabIndex = 1;
-            btn_DoiMatKhau.Text = "Đổi mật khẩu";
-            btn_DoiMatKhau.UseVisualStyleBackColor = false;
-            btn_DoiMatKhau.Click += btn_DoiMatKhau_Click;
-            // 
-            // lbl_XinChao
-            // 
-            lbl_XinChao.Dock = DockStyle.Right;
-            lbl_XinChao.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lbl_XinChao.ForeColor = Color.DimGray;
-            lbl_XinChao.Location = new Point(800, 12);
-            lbl_XinChao.Name = "lbl_XinChao";
-            lbl_XinChao.Padding = new Padding(0, 0, 12, 0);
-            lbl_XinChao.Size = new Size(240, 36);
-            lbl_XinChao.TabIndex = 2;
-            lbl_XinChao.Text = "Xin chào, Quản trị viên";
-            lbl_XinChao.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // lbl_TieuDeTrang
-            // 
-            lbl_TieuDeTrang.Dock = DockStyle.Left;
-            lbl_TieuDeTrang.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
-            lbl_TieuDeTrang.ForeColor = Color.FromArgb(24, 52, 94);
-            lbl_TieuDeTrang.Location = new Point(15, 12);
-            lbl_TieuDeTrang.Name = "lbl_TieuDeTrang";
-            lbl_TieuDeTrang.Size = new Size(420, 36);
-            lbl_TieuDeTrang.TabIndex = 3;
-            lbl_TieuDeTrang.Text = "LỊCH GIẢNG DẠY & HỌC TẬP TRONG TUẦN";
-            lbl_TieuDeTrang.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // pnl_MainContent
-            // 
-            pnl_MainContent.BackColor = Color.WhiteSmoke;
-            pnl_MainContent.Controls.Add(pnl_TrangChuView);
-            pnl_MainContent.Dock = DockStyle.Fill;
-            pnl_MainContent.Location = new Point(225, 60);
-            pnl_MainContent.Name = "pnl_MainContent";
-            pnl_MainContent.Size = new Size(1055, 624);
-            pnl_MainContent.TabIndex = 0;
-            // 
-            // pnl_TrangChuView
-            // 
-            pnl_TrangChuView.BackColor = Color.White;
-            pnl_TrangChuView.Controls.Add(tlp_LichTuan);
-            pnl_TrangChuView.Controls.Add(pnl_TuanToolbar);
-            pnl_TrangChuView.Dock = DockStyle.Fill;
-            pnl_TrangChuView.Location = new Point(0, 0);
-            pnl_TrangChuView.Name = "pnl_TrangChuView";
-            pnl_TrangChuView.Padding = new Padding(12, 8, 12, 10);
-            pnl_TrangChuView.Size = new Size(1055, 624);
-            pnl_TrangChuView.TabIndex = 0;
-            // 
-            // tlp_LichTuan
-            // 
-            tlp_LichTuan.BackColor = Color.FromArgb(220, 226, 234);
-            tlp_LichTuan.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
-            tlp_LichTuan.ColumnCount = 8;
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 82F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857F));
-            tlp_LichTuan.Dock = DockStyle.Fill;
-            tlp_LichTuan.Location = new Point(12, 54);
-            tlp_LichTuan.Name = "tlp_LichTuan";
-            tlp_LichTuan.RowCount = 4;
-            tlp_LichTuan.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
-            tlp_LichTuan.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333F));
-            tlp_LichTuan.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333F));
-            tlp_LichTuan.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333F));
-            tlp_LichTuan.Size = new Size(1031, 560);
-            tlp_LichTuan.TabIndex = 0;
-            // 
-            // pnl_TuanToolbar
-            // 
-            pnl_TuanToolbar.BackColor = Color.White;
-            pnl_TuanToolbar.Controls.Add(btn_LamMoi);
-            pnl_TuanToolbar.Controls.Add(txt_TimLich);
-            pnl_TuanToolbar.Controls.Add(lbl_KhoangTuan);
-            pnl_TuanToolbar.Controls.Add(btn_TuanSau);
-            pnl_TuanToolbar.Controls.Add(btn_HomNay);
-            pnl_TuanToolbar.Controls.Add(btn_TuanTruoc);
-            pnl_TuanToolbar.Dock = DockStyle.Top;
-            pnl_TuanToolbar.Location = new Point(12, 8);
-            pnl_TuanToolbar.Name = "pnl_TuanToolbar";
-            pnl_TuanToolbar.Size = new Size(1031, 46);
-            pnl_TuanToolbar.TabIndex = 1;
-            // 
-            // btn_LamMoi
-            // 
-            btn_LamMoi.BackColor = Color.FromArgb(16, 137, 62);
-            btn_LamMoi.FlatAppearance.BorderSize = 0;
-            btn_LamMoi.FlatStyle = FlatStyle.Flat;
-            btn_LamMoi.Font = new Font("Segoe UI", 9F);
-            btn_LamMoi.ForeColor = Color.White;
-            btn_LamMoi.Location = new Point(768, 8);
-            btn_LamMoi.Name = "btn_LamMoi";
-            btn_LamMoi.Size = new Size(85, 29);
-            btn_LamMoi.TabIndex = 0;
-            btn_LamMoi.Text = "Làm mới";
-            btn_LamMoi.UseVisualStyleBackColor = false;
-            btn_LamMoi.Click += btn_LamMoi_Click;
-            // 
-            // txt_TimLich
-            // 
-            txt_TimLich.Font = new Font("Segoe UI", 9.5F);
-            txt_TimLich.Location = new Point(530, 9);
-            txt_TimLich.Name = "txt_TimLich";
-            txt_TimLich.PlaceholderText = "Lọc nhanh lớp, giáo viên, phòng...";
-            txt_TimLich.Size = new Size(230, 37);
-            txt_TimLich.TabIndex = 1;
-            txt_TimLich.TextChanged += txt_TimLich_TextChanged;
-            // 
-            // lbl_KhoangTuan
-            // 
-            lbl_KhoangTuan.AutoSize = true;
-            lbl_KhoangTuan.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lbl_KhoangTuan.ForeColor = Color.FromArgb(24, 52, 94);
-            lbl_KhoangTuan.Location = new Point(292, 13);
-            lbl_KhoangTuan.Name = "lbl_KhoangTuan";
-            lbl_KhoangTuan.Size = new Size(375, 32);
-            lbl_KhoangTuan.TabIndex = 2;
-            lbl_KhoangTuan.Text = "Tuần: 16/11/2026 - 22/11/2026";
-            // 
-            // btn_TuanSau
-            // 
-            btn_TuanSau.FlatStyle = FlatStyle.Flat;
-            btn_TuanSau.Font = new Font("Segoe UI", 9F);
-            btn_TuanSau.Location = new Point(187, 8);
-            btn_TuanSau.Name = "btn_TuanSau";
-            btn_TuanSau.Size = new Size(90, 29);
-            btn_TuanSau.TabIndex = 3;
-            btn_TuanSau.Text = "Tuần sau >";
-            btn_TuanSau.Click += btn_TuanSau_Click;
-            // 
-            // btn_HomNay
-            // 
-            btn_HomNay.BackColor = Color.FromArgb(0, 120, 215);
-            btn_HomNay.FlatAppearance.BorderSize = 0;
-            btn_HomNay.FlatStyle = FlatStyle.Flat;
-            btn_HomNay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btn_HomNay.ForeColor = Color.White;
-            btn_HomNay.Location = new Point(101, 8);
-            btn_HomNay.Name = "btn_HomNay";
-            btn_HomNay.Size = new Size(80, 29);
-            btn_HomNay.TabIndex = 4;
-            btn_HomNay.Text = "Hôm nay";
-            btn_HomNay.UseVisualStyleBackColor = false;
-            btn_HomNay.Click += btn_HomNay_Click;
-            // 
-            // btn_TuanTruoc
-            // 
-            btn_TuanTruoc.FlatStyle = FlatStyle.Flat;
-            btn_TuanTruoc.Font = new Font("Segoe UI", 9F);
-            btn_TuanTruoc.Location = new Point(0, 8);
-            btn_TuanTruoc.Name = "btn_TuanTruoc";
-            btn_TuanTruoc.Size = new Size(95, 29);
-            btn_TuanTruoc.TabIndex = 5;
-            btn_TuanTruoc.Text = "< Tuần trước";
-            btn_TuanTruoc.Click += btn_TuanTruoc_Click;
+            this.pnl_Header.BackColor = System.Drawing.Color.White;
+            this.pnl_Header.Controls.Add(this.lbl_TieuDeTrang);
+            this.pnl_Header.Controls.Add(this.lbl_XinChao);
+            this.pnl_Header.Controls.Add(this.btn_DoiMatKhau);
+            this.pnl_Header.Controls.Add(this.pnl_HeadGap);
+            this.pnl_Header.Controls.Add(this.btn_DangXuat);
+            this.pnl_Header.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnl_Header.Location = new System.Drawing.Point(255, 0);
+            this.pnl_Header.Name = "pnl_Header";
+            this.pnl_Header.Padding = new System.Windows.Forms.Padding(20, 14, 20, 14);
+            this.pnl_Header.Size = new System.Drawing.Size(1111, 68);
+
+            this.btn_DangXuat.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
+            this.btn_DangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_DangXuat.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_DangXuat.FlatAppearance.BorderSize = 0;
+            this.btn_DangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_DangXuat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btn_DangXuat.ForeColor = System.Drawing.Color.White;
+            this.btn_DangXuat.Name = "btn_DangXuat";
+            this.btn_DangXuat.Size = new System.Drawing.Size(115, 40);
+            this.btn_DangXuat.Text = "Đăng xuất";
+            this.btn_DangXuat.Click += new System.EventHandler(this.btn_DangXuat_Click);
+
+            this.pnl_HeadGap.Dock = System.Windows.Forms.DockStyle.Right;
+            this.pnl_HeadGap.Name = "pnl_HeadGap";
+            this.pnl_HeadGap.Size = new System.Drawing.Size(10, 40);
+
+            this.btn_DoiMatKhau.BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
+            this.btn_DoiMatKhau.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_DoiMatKhau.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_DoiMatKhau.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
+            this.btn_DoiMatKhau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_DoiMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btn_DoiMatKhau.Name = "btn_DoiMatKhau";
+            this.btn_DoiMatKhau.Size = new System.Drawing.Size(130, 40);
+            this.btn_DoiMatKhau.Text = "Đổi mật khẩu";
+            this.btn_DoiMatKhau.Click += new System.EventHandler(this.btn_DoiMatKhau_Click);
+
+            this.lbl_XinChao.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lbl_XinChao.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lbl_XinChao.ForeColor = System.Drawing.Color.DimGray;
+            this.lbl_XinChao.Name = "lbl_XinChao";
+            this.lbl_XinChao.Padding = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.lbl_XinChao.Size = new System.Drawing.Size(280, 40);
+            this.lbl_XinChao.Text = "Xin chào, Quản trị viên";
+            this.lbl_XinChao.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+
+            this.lbl_TieuDeTrang.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lbl_TieuDeTrang.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
+            this.lbl_TieuDeTrang.ForeColor = System.Drawing.Color.FromArgb(24, 38, 62);
+            this.lbl_TieuDeTrang.Name = "lbl_TieuDeTrang";
+            this.lbl_TieuDeTrang.Text = "LỊCH GIẢNG DẠY & HỌC TẬP TRONG TUẦN";
+            this.lbl_TieuDeTrang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+
             // 
             // pnl_Footer
             // 
-            pnl_Footer.BackColor = Color.FromArgb(240, 244, 248);
-            pnl_Footer.Controls.Add(lbl_ThongTinTT);
-            pnl_Footer.Dock = DockStyle.Bottom;
-            pnl_Footer.Location = new Point(225, 684);
-            pnl_Footer.Name = "pnl_Footer";
-            pnl_Footer.Padding = new Padding(14, 0, 14, 0);
-            pnl_Footer.Size = new Size(1055, 36);
-            pnl_Footer.TabIndex = 1;
+            this.pnl_Footer.BackColor = System.Drawing.Color.White;
+            this.pnl_Footer.Controls.Add(this.lbl_ThongTinTT);
+            this.pnl_Footer.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnl_Footer.Location = new System.Drawing.Point(255, 726);
+            this.pnl_Footer.Name = "pnl_Footer";
+            this.pnl_Footer.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
+            this.pnl_Footer.Size = new System.Drawing.Size(1111, 42);
+
+            this.lbl_ThongTinTT.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lbl_ThongTinTT.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lbl_ThongTinTT.ForeColor = System.Drawing.Color.FromArgb(80, 80, 80);
+            this.lbl_ThongTinTT.Name = "lbl_ThongTinTT";
+            this.lbl_ThongTinTT.Text = "TRUNG TÂM DẠY THÊM THIỆN PHÚC  |  Ninh Kiều, TP. Cần Thơ  |  Hotline: 0365.769.747  |  Mẹo: Bấm vào thẻ lớp trên lịch để xem danh sách học viên.";
+            this.lbl_ThongTinTT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+
             // 
-            // lbl_ThongTinTT
+            // pnl_MainContent & Thẻ Lịch tuần căn giữa
             // 
-            lbl_ThongTinTT.Dock = DockStyle.Fill;
-            lbl_ThongTinTT.Font = new Font("Segoe UI", 8.5F);
-            lbl_ThongTinTT.ForeColor = Color.FromArgb(70, 70, 70);
-            lbl_ThongTinTT.Location = new Point(14, 0);
-            lbl_ThongTinTT.Name = "lbl_ThongTinTT";
-            lbl_ThongTinTT.Size = new Size(1027, 36);
-            lbl_ThongTinTT.TabIndex = 0;
-            lbl_ThongTinTT.Text = "TRUNG TÂM DẠY THÊM THIỆN PHÚC  |  Địa chỉ: Ninh Kiều, TP. Cần Thơ  |  Hotline: 0909.xxx.xxx  |  Bấm trực tiếp vào thẻ lớp trên lịch để xem chi tiết & danh sách học viên.";
-            lbl_ThongTinTT.TextAlign = ContentAlignment.MiddleLeft;
+            this.pnl_MainContent.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.pnl_MainContent.Controls.Add(this.pnl_TrangChuView);
+            this.pnl_MainContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnl_MainContent.Location = new System.Drawing.Point(255, 68);
+            this.pnl_MainContent.Name = "pnl_MainContent";
+            this.pnl_MainContent.Size = new System.Drawing.Size(1111, 658);
+
+            this.pnl_TrangChuView.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.pnl_TrangChuView.Controls.Add(this.pnl_LichCard);
+            this.pnl_TrangChuView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnl_TrangChuView.Name = "pnl_TrangChuView";
+            this.pnl_TrangChuView.Resize += new System.EventHandler(this.pnl_TrangChuView_Resize);
+
+            this.pnl_LichCard.BackColor = System.Drawing.Color.White;
+            this.pnl_LichCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_LichCard.Controls.Add(this.tlp_LichTuan);
+            this.pnl_LichCard.Controls.Add(this.flp_TuanToolbar);
+            this.pnl_LichCard.Location = new System.Drawing.Point(45, 28);
+            this.pnl_LichCard.Name = "pnl_LichCard";
+            this.pnl_LichCard.Padding = new System.Windows.Forms.Padding(18, 14, 18, 16);
+            this.pnl_LichCard.Size = new System.Drawing.Size(1020, 600);
+
             // 
-            // frm_TrangChu
+            // flp_TuanToolbar (Tự giãn khoảng cách, không đè chữ)
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1280, 720);
-            Controls.Add(pnl_MainContent);
-            Controls.Add(pnl_Footer);
-            Controls.Add(pnl_Header);
-            Controls.Add(pnl_Sidebar);
-            Name = "frm_TrangChu";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Hệ thống Quản lý Trung tâm Thiện Phúc";
-            WindowState = FormWindowState.Maximized;
-            Load += frm_TrangChu_Load;
-            pnl_Sidebar.ResumeLayout(false);
-            pnl_Brand.ResumeLayout(false);
-            pnl_Header.ResumeLayout(false);
-            pnl_MainContent.ResumeLayout(false);
-            pnl_TrangChuView.ResumeLayout(false);
-            pnl_TuanToolbar.ResumeLayout(false);
-            pnl_TuanToolbar.PerformLayout();
-            pnl_Footer.ResumeLayout(false);
-            ResumeLayout(false);
+            this.flp_TuanToolbar.BackColor = System.Drawing.Color.White;
+            this.flp_TuanToolbar.Controls.Add(this.btn_TuanTruoc);
+            this.flp_TuanToolbar.Controls.Add(this.btn_HomNay);
+            this.flp_TuanToolbar.Controls.Add(this.btn_TuanSau);
+            this.flp_TuanToolbar.Controls.Add(this.lbl_KhoangTuan);
+            this.flp_TuanToolbar.Controls.Add(this.txt_TimLich);
+            this.flp_TuanToolbar.Controls.Add(this.btn_LamMoi);
+            this.flp_TuanToolbar.Dock = System.Windows.Forms.DockStyle.Top;
+            this.flp_TuanToolbar.Name = "flp_TuanToolbar";
+            this.flp_TuanToolbar.Size = new System.Drawing.Size(982, 48);
+            this.flp_TuanToolbar.WrapContents = false;
+
+            this.btn_TuanTruoc.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_TuanTruoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_TuanTruoc.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btn_TuanTruoc.Margin = new System.Windows.Forms.Padding(0, 4, 6, 0);
+            this.btn_TuanTruoc.Name = "btn_TuanTruoc";
+            this.btn_TuanTruoc.Size = new System.Drawing.Size(112, 34);
+            this.btn_TuanTruoc.Text = "< Tuần trước";
+            this.btn_TuanTruoc.Click += new System.EventHandler(this.btn_TuanTruoc_Click);
+
+            this.btn_HomNay.BackColor = System.Drawing.Color.FromArgb(0, 120, 215);
+            this.btn_HomNay.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_HomNay.FlatAppearance.BorderSize = 0;
+            this.btn_HomNay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_HomNay.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_HomNay.ForeColor = System.Drawing.Color.White;
+            this.btn_HomNay.Margin = new System.Windows.Forms.Padding(0, 4, 6, 0);
+            this.btn_HomNay.Name = "btn_HomNay";
+            this.btn_HomNay.Size = new System.Drawing.Size(92, 34);
+            this.btn_HomNay.Text = "Hôm nay";
+            this.btn_HomNay.Click += new System.EventHandler(this.btn_HomNay_Click);
+
+            this.btn_TuanSau.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_TuanSau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_TuanSau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btn_TuanSau.Margin = new System.Windows.Forms.Padding(0, 4, 16, 0);
+            this.btn_TuanSau.Name = "btn_TuanSau";
+            this.btn_TuanSau.Size = new System.Drawing.Size(105, 34);
+            this.btn_TuanSau.Text = "Tuần sau >";
+            this.btn_TuanSau.Click += new System.EventHandler(this.btn_TuanSau_Click);
+
+            this.lbl_KhoangTuan.AutoSize = true;
+            this.lbl_KhoangTuan.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_KhoangTuan.ForeColor = System.Drawing.Color.FromArgb(24, 38, 62);
+            this.lbl_KhoangTuan.Margin = new System.Windows.Forms.Padding(0, 10, 20, 0);
+            this.lbl_KhoangTuan.Name = "lbl_KhoangTuan";
+            this.lbl_KhoangTuan.Text = "Tuần: 16/11/2026 - 22/11/2026";
+
+            this.txt_TimLich.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txt_TimLich.Margin = new System.Windows.Forms.Padding(0, 5, 8, 0);
+            this.txt_TimLich.Name = "txt_TimLich";
+            this.txt_TimLich.PlaceholderText = "Lọc lớp, giáo viên, phòng...";
+            this.txt_TimLich.Size = new System.Drawing.Size(230, 34);
+            this.txt_TimLich.TextChanged += new System.EventHandler(this.txt_TimLich_TextChanged);
+
+            this.btn_LamMoi.BackColor = System.Drawing.Color.FromArgb(16, 137, 62);
+            this.btn_LamMoi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_LamMoi.FlatAppearance.BorderSize = 0;
+            this.btn_LamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_LamMoi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_LamMoi.ForeColor = System.Drawing.Color.White;
+            this.btn_LamMoi.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
+            this.btn_LamMoi.Name = "btn_LamMoi";
+            this.btn_LamMoi.Size = new System.Drawing.Size(96, 34);
+            this.btn_LamMoi.Text = "Làm mới";
+            this.btn_LamMoi.Click += new System.EventHandler(this.btn_LamMoi_Click);
+
+            // 
+            // tlp_LichTuan
+            // 
+            this.tlp_LichTuan.BackColor = System.Drawing.Color.FromArgb(220, 226, 234);
+            this.tlp_LichTuan.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.Single;
+            this.tlp_LichTuan.ColumnCount = 8;
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.2857F));
+            this.tlp_LichTuan.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlp_LichTuan.Location = new System.Drawing.Point(18, 62);
+            this.tlp_LichTuan.Name = "tlp_LichTuan";
+            this.tlp_LichTuan.RowCount = 4;
+            this.tlp_LichTuan.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 44F));
+            this.tlp_LichTuan.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.3333F));
+            this.tlp_LichTuan.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.3333F));
+            this.tlp_LichTuan.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.3333F));
+            this.tlp_LichTuan.Size = new System.Drawing.Size(982, 520);
+
+            // 
+            // frm_TrangChu (Khóa cứng kích thước, mặc định Full màn hình)
+            // 
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.ClientSize = new System.Drawing.Size(1366, 768);
+            this.Controls.Add(this.pnl_MainContent);
+            this.Controls.Add(this.pnl_Footer);
+            this.Controls.Add(this.pnl_Header);
+            this.Controls.Add(this.pnl_Sidebar);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "frm_TrangChu";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Hệ thống Quản lý Trung tâm Thiện Phúc";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.frm_TrangChu_Load);
+
+            this.pnl_Sidebar.ResumeLayout(false);
+            this.flp_Menu.ResumeLayout(false);
+            this.pnl_Brand.ResumeLayout(false);
+            this.pnl_Header.ResumeLayout(false);
+            this.pnl_MainContent.ResumeLayout(false);
+            this.pnl_TrangChuView.ResumeLayout(false);
+            this.pnl_LichCard.ResumeLayout(false);
+            this.flp_TuanToolbar.ResumeLayout(false);
+            this.flp_TuanToolbar.PerformLayout();
+            this.pnl_Footer.ResumeLayout(false);
+            this.ResumeLayout(false);
         }
 
         #endregion
         private System.Windows.Forms.Panel pnl_Sidebar;
+        private System.Windows.Forms.FlowLayoutPanel flp_Menu;
         private System.Windows.Forms.Panel pnl_Brand;
         private System.Windows.Forms.Label lbl_Brand;
         private System.Windows.Forms.Button btn_MenuTrangChu;
@@ -477,11 +442,13 @@
         private System.Windows.Forms.Label lbl_TieuDeTrang;
         private System.Windows.Forms.Label lbl_XinChao;
         private System.Windows.Forms.Button btn_DoiMatKhau;
+        private System.Windows.Forms.Panel pnl_HeadGap;
         private System.Windows.Forms.Button btn_DangXuat;
 
         private System.Windows.Forms.Panel pnl_MainContent;
         private System.Windows.Forms.Panel pnl_TrangChuView;
-        private System.Windows.Forms.Panel pnl_TuanToolbar;
+        private System.Windows.Forms.Panel pnl_LichCard;
+        private System.Windows.Forms.FlowLayoutPanel flp_TuanToolbar;
         private System.Windows.Forms.Button btn_TuanTruoc;
         private System.Windows.Forms.Button btn_HomNay;
         private System.Windows.Forms.Button btn_TuanSau;
