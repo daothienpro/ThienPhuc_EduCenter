@@ -440,8 +440,7 @@ namespace ThienPhuc_EduCenter.GUI
             }
             else if (btn == btn_MenuHocPhi)
             {
-                // MoFormCon(new frm_HocPhi(), btn, "Quản lý Học phí & Công nợ");
-                MessageBox.Show("Sẵn sàng nối Form Quản lý Học phí vào đây!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MoFormCon(new frm_HocPhi(), btn, "Quản lý Học phí");
             }
         }
 
