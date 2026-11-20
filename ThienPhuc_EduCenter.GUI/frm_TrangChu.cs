@@ -424,8 +424,7 @@ namespace ThienPhuc_EduCenter.GUI
             // Khi tạo xong các Form con bên dưới, chỉ cần mở comment dòng tương ứng:
             if (btn == btn_MenuHocVien)
             {
-                // MoFormCon(new frm_HocVien(), btn, "Quản lý Học viên");
-                MessageBox.Show("Sẵn sàng nối Form Quản lý Học viên vào đây!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MoFormCon(new frm_HocVien(), btn, "Quản lý Học viên");
             }
             else if (btn == btn_MenuLopHoc)
             {
@@ -439,8 +438,7 @@ namespace ThienPhuc_EduCenter.GUI
             }
             else if (btn == btn_MenuTKB)
             {
-                // MoFormCon(new frm_ThoiKhoaBieu(), btn, "Quản lý Thời khóa biểu");
-                MessageBox.Show("Sẵn sàng nối Form Quản lý Thời khóa biểu vào đây!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MoFormCon(new frm_ThoiKhoaBieu(), btn, "Quản lý Thời khóa biểu");
             }
             else if (btn == btn_MenuHocPhi)
             {
