@@ -433,8 +433,7 @@ namespace ThienPhuc_EduCenter.GUI
             }
             else if (btn == btn_MenuGhiDanh)
             {
-                // MoFormCon(new frm_GhiDanh(), btn, "Quản lý Ghi danh");
-                MessageBox.Show("Sẵn sàng nối Form Quản lý Ghi danh vào đây!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MoFormCon(new frm_GhiDanh(), btn, "Quản lý Ghi danh");
             }
             else if (btn == btn_MenuTKB)
             {
