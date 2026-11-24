@@ -10,10 +10,7 @@ namespace ThienPhuc_EduCenter.DAL
 {
     public class DataProvider
     {
-        //Phúc 
-        //private string connectionSTR = @"Data Source=DESKTOP-3K3SSH6;Initial Catalog=ThienPhucEdu_DB;Integrated Security=True;Trust Server Certificate=True";
 
-        //Thiện 
         private string connectionSTR = @"Data Source=localhost;Initial Catalog=QuanLyTrungTam_ThienPhuc;Integrated Security=True;TrustServerCertificate=True";
 
 
